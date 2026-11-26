@@ -1,12 +1,12 @@
 ---
 title: What's new in Data API builder version 2.0
 description: Release notes with new features, bug fixes, and updates listed for the Data API builder version 2.0.
-author: jerrynixon
-ms.author: jnixon
+author: mahyon
+ms.author: mahyon
 ms.reviewer: sidandrews
 ms.service: data-api-builder
 ms.topic: whats-new
-ms.date: 06/19/2026
+ms.date: 11/25/2026
 ---
 
 # What's new in Data API builder version 2.0 (June 2026)
@@ -143,6 +143,8 @@ With OBO authentication, you can build APIs where the SQL database sees and enfo
  - requires env var `DAB_OBO_CLIENT_ID` with the client ID of the OBO app registration
  - requires env var `DAB_OBO_TENANT_ID` with the tenant ID of the OBO app registration
  - requires env var `DAB_OBO_CLIENT_SECRET` with the client secret of the OBO app registration
+
+The following example uses a client secret. For secretless setup and version availability, see [Use workload identity federation (secretless)](../concept/security/authenticate-on-behalf-of.md#use-workload-identity-federation-secretless).
 
 ### Command line
 

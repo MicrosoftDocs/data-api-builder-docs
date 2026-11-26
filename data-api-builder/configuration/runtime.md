@@ -1,12 +1,12 @@
 ---
 title: Configuration schema - Runtime section
 description: The Data API Builder configuration file's runtime section with details for each property.
-author: jerrynixon
-ms.author: jnixon
+author: mahyon
+ms.author: mahyon
 ms.reviewer: sidandrews
 ms.service: data-api-builder
 ms.topic: reference
-ms.date: 03/24/2026
+ms.date: 11/25/2026
 show_latex: true
 ---
 
@@ -975,6 +975,11 @@ Global Cache configuration.
 
 > [!IMPORTANT]
 > If global `enabled` is `false`, individual entity-level `enabled` doesn't matter.
+
+> [!IMPORTANT]
+> When you enable `data-source.options.set-session-context` for an `mssql` or `dwsql` data source, Data API builder bypasses response-cache reads and writes for queries against that source. This applies to both cache levels, stored-procedure reads, and requests with `Cache-Control` directives. Each request reaches the database so SQL row-level security evaluates the caller’s session context.
+>
+> In multi-source configurations, DAB evaluates the queried data source, including sources loaded through `data-source-files`, rather than the default source. Other eligible sources can continue using caching when you enable it globally and for the entity.
 
 When `level-2.enabled` is `true`, DAB uses the configured distributed cache provider in addition to local in-memory cache. An entity configured with cache level `L1L2` checks local cache first, then distributed cache, before going to the database.
 
