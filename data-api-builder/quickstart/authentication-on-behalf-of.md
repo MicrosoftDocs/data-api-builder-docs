@@ -1,12 +1,12 @@
 ---
 title: 'Quickstart: Use on-behalf-of authentication with Data API builder'
 description: Run an Azure-only sample that signs in users with Microsoft Entra ID, sends bearer tokens to DAB, and connects to Azure SQL as the actual caller through OBO.
-author: jerrynixon
-ms.author: jnixon
+author: mahyon
+ms.author: mahyon
 ms.reviewer: sidandrews
 ms.service: data-api-builder
 ms.topic: quickstart
-ms.date: 06/02/2026
+ms.date: 11/25/2026
 # Customer Intent: As a developer, I want to use OBO authentication with DAB so that I can authenticate the actual calling user in Azure SQL.
 ---
 
@@ -15,6 +15,8 @@ ms.date: 06/02/2026
 In this quickstart, you use the [Quickstart 6 On-Behalf-Of Flow sample](https://github.com/Azure-Samples/dab-2.0-quickstart-web_entra-api_entra-db_entra-obo) to run Data API builder (DAB) with user-delegated authentication. The web app signs in users with Microsoft Entra ID, sends bearer tokens to DAB, and DAB exchanges each token for an Azure SQL token for the signed-in user.
 
 The sample uses Azure SQL because local SQL Server can't accept Microsoft Entra tokens. A `WhoAmI` view that runs `SELECT SUSER_NAME()` proves that SQL sees the actual caller, not the DAB managed identity.
+
+This sample uses a client secret for OBO. For secretless setup and version availability, see [Use workload identity federation (secretless)](../concept/security/authenticate-on-behalf-of.md#use-workload-identity-federation-secretless).
 
 ## Prerequisites
 

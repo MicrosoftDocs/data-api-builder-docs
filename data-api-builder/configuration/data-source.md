@@ -1,12 +1,12 @@
 ---
 title: Configuration schema - Data source section
 description: The Data API Builder configuration file's Data source top-level section with details for each property.
-author: jerrynixon
-ms.author: jnixon
+author: mahyon
+ms.author: mahyon
 ms.reviewer: sidandrews
 ms.service: data-api-builder
 ms.topic: reference
-ms.date: 05/28/2026
+ms.date: 11/25/2026
 show_latex: true
 # Customer Intent: As a developer, I want to understand data source configuration so that I can connect Data API builder to my database correctly.
 ---
@@ -258,13 +258,21 @@ On-Behalf-Of (OBO) user-delegated authentication for SQL Server and Azure SQL. W
 
 ### Required environment variables
 
-When OBO is enabled, DAB reads the following environment variables for the token exchange:
+When OBO is enabled, set the API app client ID and tenant ID, then choose one application credential:
 
-| Variable | Description |
-|----------|-------------|
-| `DAB_OBO_CLIENT_ID` | Application (client) ID of the Microsoft Entra ID app registration |
-| `DAB_OBO_CLIENT_SECRET` | Client secret for the app registration |
-| `DAB_OBO_TENANT_ID` | Microsoft Entra ID tenant ID |
+| Variable | Value | Required for |
+|----------|-------|--------------|
+| `DAB_OBO_CLIENT_ID` | Application (client) ID of the DAB API app registration | Both options |
+| `DAB_OBO_TENANT_ID` | Microsoft Entra tenant ID | Both options |
+| `DAB_OBO_CLIENT_SECRET` | Client secret for the DAB API app registration | Client secret (leave unset if using workload identity federation) |
+| `DAB_OBO_MANAGED_IDENTITY_CLIENT_ID` | Client ID of the user-assigned managed identity | Workload identity federation (leave unset if using client secret option) |
+
+For secretless setup and version availability, see [Use workload identity federation (secretless)](../concept/security/authenticate-on-behalf-of.md#use-workload-identity-federation-secretless).
+
+> [!IMPORTANT]
+> On builds that support federation, set exactly one credential variable: `DAB_OBO_CLIENT_SECRET` or `DAB_OBO_MANAGED_IDENTITY_CLIENT_ID`. If you set both or neither, DAB fails configuration validation when OBO is enabled. Restart DAB after changing these settings.
+
+Existing client-secret configurations remain supported. Federation changes the application credential, not the caller's SQL identity. It adds no JSON properties or CLI flags. OBO permissions, consent, and SQL access requirements stay the same. Keep result caching disabled.
 
 ### Per-user connection pooling
 
