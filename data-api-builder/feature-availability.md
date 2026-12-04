@@ -1,12 +1,13 @@
 ---
 title: Feature availability
 description: Review available features in Data API builder for Azure Databases. This article includes features across multiple databases and API platforms.
-author: jerrynixon
-ms.author: jnixon
+author: mhyon
+ms.author: mahyon
 ms.reviewer: jerrynixon
 ms.service: data-api-builder
 ms.topic: reference
-ms.date: 08/17/2026
+ms.date: 12/04/2026
+# Customer Intent: As a developer, I want to compare feature availability across databases so that I can choose a supported configuration for my application.
 ---
 
 # Feature availability for Data API builder
@@ -164,12 +165,12 @@ Data API builder runs in any environment with container support. The following a
 | [Role Inheritance](concept/security/role-inheritance.md) | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes |
 | API-key security | ✖️ No | ✖️ No | ✖️ No | ✖️ No | ✖️ No |
 
-## Other Features
+## Other features
 
 | Feature | MSSQL | Cosmos | PGSQL | MySQL | DWSQL¹ |
 | --- | :---: | :---: | :---: | :---: | :---: |
-| Native JSON Support | ✖️ No | ✖️ No | ✖️ No | ✖️ No | ✖️ No |
-| Native XML Support | ✖️ No | ✖️ No | ✖️ No | ✖️ No | ✖️ No |
+| [JSON data type support](reference-database-specific-features.md#json-data-type-support) | ✅ Yes | ✖️ No | ✖️ No | ✖️ No | ✖️ No |
+| [XML data type support](reference-database-specific-features.md#xml-data-type-support) | ✅ Yes | ✖️ No | ✖️ No | ✖️ No | ✖️ No |
 | Native Vector Support | ✖️ No | ✖️ No | ✖️ No | ✖️ No | ✖️ No |
 | [Auto Configuration](configuration/autoentities.md) | ✅ Yes | ✖️ No | ✖️ No | ✖️ No | ✖️ No |
 | [HTTP Response Compression](concept/rest/overview.md#http-response-compression) | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes |
@@ -253,11 +254,9 @@ Data API builder doesn't support some data types for each database platform. The
 | `geography` | Geospatial data representing Earth's surface. |
 | `geometry` | Planar spatial data using Cartesian coordinates. |
 | `hierarchyid` | Hierarchical data management. |
-| `json` |JSON formatted data. |
 | `rowversion` | Row versioning for concurrency control. |
 | `sql_variant` | Values of various SQL Server-supported data types. |
 | `vector` | Vector data. |
-| `xml` | XML formatted data. |
 
 ### PostgreSQL
 
