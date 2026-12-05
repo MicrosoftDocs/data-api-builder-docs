@@ -6,7 +6,7 @@ ms.author: mahyon
 ms.reviewer: sidandrews
 ms.service: data-api-builder
 ms.topic: reference
-ms.date: 11/25/2026
+ms.date: 12/04/2026
 show_latex: true
 ---
 
@@ -310,7 +310,7 @@ Global GraphQL configuration.
 
 #### Property notes
 
-* Subpaths aren't allowed for the `path` property. 
+* Starting with DAB 2.1, the `path` property supports multi-segment paths such as `/graphql/v2`.
 * Use `depth-limit` to constrain nested queries. 
 * Set `allow-introspection` to `false` to hide the GraphQL schema.
 * Use `multiple-mutations` to insert multiple entities in a single mutation. 
@@ -400,7 +400,7 @@ Global REST configuration.
 ### Property notes
 
  - If global `enabled` is `false`, individual entity-level `enabled` doesn't matter.
- - The `path` property doesn't support subpath values like `/api/data`. 
+ - Starting with DAB 2.1, the `path` property supports multi-segment paths such as `/api/v2`.
  - `request-body-strict` was introduced to help simplify .NET POCO objects. 
 
 | `request-body-strict` | Behavior
@@ -1293,7 +1293,10 @@ Configures the SQL Model Context Protocol (MCP) Server, which exposes database e
 | `runtime.mcp` | `enabled` | boolean | ❌ No | `true` |
 | `runtime.mcp` | `path` | string | ❌ No | `"/mcp"` |
 | `runtime.mcp` | `description` | string | ❌ No | `null` |
+| `runtime.mcp` | `allowed-hosts` | array of strings | ❌ No | `[]` |
 | `runtime.mcp` | `dml-tools` | boolean or object | ❌ No | `true` |
+
+Starting with DAB 2.1, use `allowed-hosts` to list trusted host names for the MCP HTTP endpoint. DAB validates incoming `Host` and `Origin` headers. Loopback hosts are always trusted, so an empty list permits only loopback access. The value `["*"]` disables host validation; use explicit host names for deployed endpoints.
 
 The `dml-tools` property accepts a boolean to enable or disable all tools, or an object to control individual tools:
 
