@@ -1,12 +1,12 @@
 ---
 title: Database-specific features reference
 description: Reference guide for database-specific behaviors, minimum versions, SESSION_CONTEXT, and Azure Cosmos DB schema directives in Data API builder.
-author: jerrynixon
-ms.author: jnixon
+author: mhyon
+ms.author: mahyon
 ms.reviewer: sidandrews
 ms.service: data-api-builder
 ms.topic: reference
-ms.date: 03/27/2026
+ms.date: 12/04/2026
 # Customer Intent: As a developer, I want a single reference for database-specific behaviors and features so that I can configure Data API builder correctly for my target database platform.
 ---
 
@@ -114,6 +114,24 @@ Common formats:
 > [!TIP]
 > Store connection strings in environment variables and reference them with `@env('SQL_CONNECTION_STRING')`. For production deployments, store the connection string in Azure Key Vault and reference it with [`@akv()`](concept/config/akv-function.md).
 
+### JSON data type support
+
+Starting with version **2.1.5**, you can use the native `json` data type with SQL Server and Azure SQL when your database supports this type.
+
+### XML data type support
+
+Starting with version **2.2.0-rc**, you can read and write `xml` columns in SQL Server and Azure SQL through REST, GraphQL, and MCP APIs. DAB exposes XML values as strings, not as nested JSON objects or GraphQL fields.
+
+Send XML values as strings when you write data, and parse the returned strings as XML in your client when you read data. In JSON payloads, escape quotation marks and other characters as required for a valid JSON string. For example:
+
+```json
+{
+  "DocumentXml": "<document id=\"1\"><title>Example</title></document>"
+}
+```
+
+In versions earlier than **2.2.0-rc**, DAB doesn't support the `xml` data type.
+
 ### Unsupported data types
 
 The following SQL Server and Azure SQL data types aren't supported by DAB:
@@ -123,11 +141,9 @@ The following SQL Server and Azure SQL data types aren't supported by DAB:
 | `geography` | Geospatial type; serialization not supported |
 | `geometry` | Planar spatial type; serialization not supported |
 | `hierarchyid` | Hierarchical data type; serialization not supported |
-| `json` | Native JSON type (currently in preview) |
 | `rowversion` | Row versioning type; not included in API responses |
 | `sql_variant` | Variable-type columns; type inference not supported |
 | `vector` | Vector type (currently in preview) |
-| `xml` | XML type; serialization not supported |
 
 ## Azure Cosmos DB for NoSQL
 
