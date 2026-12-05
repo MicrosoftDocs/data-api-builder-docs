@@ -5,13 +5,35 @@ summary: Review release notes and core features for the latest versions of Data 
 metadata:
   title: What's new?
   description: Release notes and core features for the latest versions of Data API builder are listed in this landing page.
-  author: jerrynixon
-  ms.author: jnixon
+  author: mahyon
+  ms.author: mahyon
   ms.reviewer: sidandrews
   ms.service: data-api-builder
   ms.topic: landing-page
-  ms.date: 06/19/2026
+  ms.date: 12/04/2026
 landingContent:
+- title: Version 2.1
+  linkLists:
+  - linkListType: whats-new
+    links:
+    - text: Release notes
+      url: version-2-1.md
+    - text: "Introducing: Native SQL JSON and vector types"
+      url: version-2-1.md#introducing-native-sql-json-and-vector-types
+    - text: "Enhancement: PostgreSQL aggregation, arrays, and filters"
+      url: version-2-1.md#postgresql-aggregation-arrays-and-filters
+    - text: "Enhancement: MCP security and tool hot reload"
+      url: version-2-1.md#mcp-security-and-tool-hot-reload
+    - text: "Enhancement: Multi-segment REST and GraphQL base paths"
+      url: version-2-1.md#multi-segment-rest-and-graphql-base-paths
+    - text: "Introducing: Text embeddings and embedding caching"
+      url: version-2-1.md#introducing-text-embeddings-and-embedding-caching
+    - text: "Enhancement: Runtime and container updates"
+      url: version-2-1.md#runtime-and-container-updates
+    - text: "Enhancement: Application-name telemetry and MCP health checks"
+      url: version-2-1.md#application-name-telemetry-and-mcp-health-checks
+    - text: General improvements and fixes
+      url: version-2-1.md#general-improvements-and-fixes
 - title: Version 2.0
   linkLists:
   - linkListType: whats-new
