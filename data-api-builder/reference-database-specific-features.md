@@ -1,7 +1,7 @@
 ---
 title: Database-specific features reference
 description: Reference guide for database-specific behaviors, minimum versions, SESSION_CONTEXT, and Azure Cosmos DB schema directives in Data API builder.
-author: mhyon
+author: mahyon
 ms.author: mahyon
 ms.reviewer: sidandrews
 ms.service: data-api-builder
@@ -118,6 +118,14 @@ Common formats:
 
 Starting with version **2.1.5**, you can use the native `json` data type with SQL Server and Azure SQL when your database supports this type.
 
+DAB returns native JSON column values as strings on reads.
+
+### Vector data type support
+
+Starting with version **2.1.5**, you can read and write native `vector` columns in SQL Server and Azure SQL through REST and GraphQL when your database supports this type. GraphQL exposes vector values as numeric lists.
+
+Support for the `vector` data type doesn't add a vector-similarity query API.
+
 ### XML data type support
 
 Starting with version **2.2.0-rc**, you can read and write `xml` columns in SQL Server and Azure SQL through REST, GraphQL, and MCP APIs. DAB exposes XML values as strings, not as nested JSON objects or GraphQL fields.
@@ -143,7 +151,6 @@ The following SQL Server and Azure SQL data types aren't supported by DAB:
 | `hierarchyid` | Hierarchical data type; serialization not supported |
 | `rowversion` | Row versioning type; not included in API responses |
 | `sql_variant` | Variable-type columns; type inference not supported |
-| `vector` | Vector type (currently in preview) |
 
 ## Azure Cosmos DB for NoSQL
 
@@ -225,6 +232,12 @@ The following features aren't supported for Azure Cosmos DB for NoSQL:
 ### Minimum version
 
 PostgreSQL 11 or later is required. DAB uses `Npgsql` as its PostgreSQL driver.
+
+### Array columns
+
+Starting with version **2.1.5**, you can read supported one-dimensional PostgreSQL array columns, such as `int[]`, `text[]`, and `boolean[]`. DAB exposes them as GraphQL lists and JSON arrays in REST and MCP responses.
+
+Array columns are read-only. You can't write array values or use OData `$filter` expressions on array columns. Multidimensional arrays aren't supported.
 
 ### Unsupported data types
 

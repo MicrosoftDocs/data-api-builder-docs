@@ -1,23 +1,23 @@
 ---
 title: Aggregate data with GraphQL
 description: Learn how Data API builder translates GraphQL aggregate queries into SQL queries for counts, sums, averages, grouped values, filters, and views.
-author: JerryNixon
-ms.author: jnixon
+author: mahyon
+ms.author: mahyon
 ms.reviewer: sidandrews
 ms.service: data-api-builder
 ms.topic: concept-article
-ms.date: 06/23/2026
+ms.date: 12/04/2026
 # Customer Intent: As a developer, I want to aggregate data with GraphQL so that I can query summary values without writing custom SQL endpoints.
 ---
 
 # Aggregate data with GraphQL
 
-Data API builder supports GraphQL aggregation for SQL Server family and Azure Synapse Analytics Dedicated SQL pool entities. Use the `groupBy` field on a collection query to calculate `sum`, `avg`, `min`, `max`, and `count` values.
+Data API builder supports GraphQL aggregation for SQL Server family and Azure Synapse Analytics Dedicated SQL pool entities. Starting with version 2.1.5, you can also aggregate PostgreSQL entities. Use the `groupBy` field on a collection query to calculate `sum`, `avg`, `min`, `max`, and `count` values.
 
 The examples in this article use SQL Server and GraphQL entities with read permission. Data API builder generates SQL like the statements shown in each scenario. Parameter values appear as query parameters at runtime. The `sum`, `avg`, `min`, and `max` functions apply to numeric fields. The `count` function works on any field.
 
 > [!IMPORTANT]
-> Aggregation isn't available for Azure Cosmos DB for NoSQL, PostgreSQL, or MySQL.
+> Aggregation isn't available for Azure Cosmos DB for NoSQL or MySQL.
 
 Aggregation is enabled by default. To turn it off, set `enable-aggregation` to `false` under `runtime.graphql` in your configuration file. Aggregation queries return one page of groups, 100 by default. Use the `first` argument on the collection query to change the maximum, for example `books(first: 500)`. Set the default with `runtime.pagination.default-page-size`.
 
